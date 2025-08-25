@@ -7,8 +7,9 @@ A React Native application designed to test GPS geolocation accuracy against est
 Built to test GPS accuracy against known surveyed benchmarks from the National Geodetic Survey (NGS). Successfully tested on two benchmarks in Marin County, CA with real-world accuracy validation.
 
 ### Key Features
+
 - **Single GPS reading**: Get one-time location reading
-- **Continuous tracking**: Watch position changes in real-time  
+- **Continuous tracking**: Watch position changes in real-time
 - **Distance calculation**: Haversine formula implementation for precise distance calculations
 - **Statistical analysis**: Real-time statistics including mean, standard deviation, min/max distances
 - **Cross-platform support**: Handles iOS and Android location permissions
@@ -17,17 +18,20 @@ Built to test GPS accuracy against known surveyed benchmarks from the National G
 ## 🏗️ Architecture
 
 ### Core Architecture
+
 - **Single-file app structure**: The entire app logic is contained in `App.tsx`
 - **No navigation library**: Single screen application with all functionality on one view
 - **State management**: Uses React hooks (useState, useEffect) for local state management
 - **No external API dependencies**: All processing is done client-side
 
 ### Key Dependencies
+
 - `@react-native-community/geolocation`: Core geolocation functionality
 - `react-native-permissions`: Handles location permission requests across platforms
 - `react-native-safe-area-context`: Safe area handling for different device types
 
 ### Technical Stack
+
 - **Languages**: JavaScript/TypeScript, JSX
 - **Framework**: React Native with CLI (not Expo - chosen for full native access to precise GPS APIs)
 - **Native APIs**: iOS Location Services, Core Location
@@ -40,6 +44,7 @@ Built to test GPS accuracy against known surveyed benchmarks from the National G
 > **Note**: Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
 ### Prerequisites
+
 - Node.js >= 18
 - React Native CLI
 - iOS: Xcode and CocoaPods
@@ -48,17 +53,20 @@ Built to test GPS accuracy against known surveyed benchmarks from the National G
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd react-native-geolocation-tester
 ```
 
 2. **Install dependencies**
+
 ```bash
 npm install
 ```
 
 3. **iOS setup** (required on first clone or after native dependency changes)
+
 ```bash
 bundle install
 bundle exec pod install
@@ -67,6 +75,7 @@ bundle exec pod install
 ### Running the App
 
 1. **Start Metro bundler**
+
 ```bash
 npm start
 ```
@@ -74,13 +83,15 @@ npm start
 2. **Run on your target platform**
 
 #### iOS
+
 ```bash
 npm run ios
 # OR for device deployment
 npx react-native run-ios --device
 ```
 
-#### Android  
+#### Android
+
 ```bash
 npm run android
 ```
@@ -88,6 +99,7 @@ npm run android
 If everything is set up correctly, you should see the GPS Accuracy Checker running on your device or simulator.
 
 ### Development Tools
+
 ```bash
 # Run linting
 npm run lint
@@ -108,16 +120,20 @@ npm test
 ## 🔧 Configuration
 
 ### Benchmark Location
+
 The benchmark coordinates can be set in the app interface or modified in `App.tsx`:
+
 ```typescript
 const [benchmarkLat, setBenchmarkLat] = useState('37.936722');
 const [benchmarkLon, setBenchmarkLon] = useState('-122.534278');
 ```
 
 ### GPS Configuration
+
 The app uses high-accuracy GPS settings:
+
 - `enableHighAccuracy: true`
-- `timeout: 15000ms` 
+- `timeout: 15000ms`
 - `maximumAge: 0` (no cached readings)
 - `distanceFilter: 0` (get all position updates)
 
@@ -126,25 +142,28 @@ The app uses high-accuracy GPS settings:
 The app implements a comprehensive GPS accuracy testing framework:
 
 1. **Distance Calculation**: Uses the Haversine formula to calculate precise distances between GPS readings and the benchmark location
-2. **Statistical Analysis**: Provides real-time statistics including mean, standard deviation, min/max distances  
+2. **Statistical Analysis**: Provides real-time statistics including mean, standard deviation, min/max distances
 3. **Accuracy Tracking**: Records both the GPS-reported accuracy and actual distance from known location
 4. **Historical Data**: Maintains reading history with timestamps for analysis
 
 ## 🛠️ Development Insights
 
 ### React Native Concepts Learned
+
 - **Project Setup**: CLI vs Expo trade-offs for native API access
 - **State Management**: React hooks for location data and UI state
 - **Native Integration**: iOS/Android permission handling differences
 - **Performance**: Location tracking cleanup and battery considerations
 
 ### Mobile Development Best Practices
+
 - **Permissions**: Platform-specific location permission requirements
 - **Real Device Testing**: GPS functionality requires physical devices
 - **User Experience**: Input validation, error handling, responsive design
 - **Performance**: Proper cleanup of location watchers
 
 ### Mathematical Implementation
+
 - **Haversine Formula**: Great-circle distance calculations
 - **Statistical Analysis**: Real-time computation of accuracy metrics
 - **Coordinate Systems**: DMS to decimal degree conversion support
@@ -152,17 +171,21 @@ The app implements a comprehensive GPS accuracy testing framework:
 ## 🔍 Troubleshooting
 
 ### Location Permissions
+
 If location readings fail, check that:
+
 - Location permissions are granted in device settings
-- Location services are enabled on the device/emulator  
+- Location services are enabled on the device/emulator
 - The app has been granted "precise location" access (iOS 14+)
 
 ### Metro/Build Issues
+
 - Clear Metro cache: `npx react-native start --reset-cache`
 - Clean build: Delete `node_modules` and run `npm install`
 - iOS: Clean Xcode build folder and re-run `bundle exec pod install`
 
 ### Common Issues
+
 - **Permission errors**: Handling location access denied scenarios
 - **GPS errors**: Timeout, accuracy, and availability issues
 - **Certificate/signing issues**: Resolving Xcode keychain and provisioning problems
@@ -185,6 +208,8 @@ If location readings fail, check that:
 - **Background processing**: Continue tracking when app backgrounded
 - **UI polish**: Custom icons, animations, better styling
 - **Testing**: Unit tests, integration tests for location functionality
+- **V2**: Integrate with NGS API to get benchmark data and allow user to enter benchmark number and receive information
+- **V3**: Integrate with NGS API to create a map of the area and allow user to find benchmarks and test accuracy
 
 ## 📚 Learn More
 
