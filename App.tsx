@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   Alert,
   ScrollView,
@@ -10,15 +9,34 @@ import {
   TextInput,
 } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
+import { styles } from './styles';
+
+// Type definitions
+interface LocationReading {
+  latitude: number;
+  longitude: number;
+  accuracy: number;
+  distance: number;
+  timestamp: string;
+}
+
+interface Statistics {
+  avgDistance: string;
+  minDistance: string;
+  maxDistance: string;
+  stdDev: string;
+  avgAccuracy: string;
+  sampleCount: number;
+}
 
 const App = () => {
-  const [currentLocation, setCurrentLocation] = useState(null);
-  const [benchmarkLat, setBenchmarkLat] = useState('37.936722');
-  const [benchmarkLon, setBenchmarkLon] = useState('-122.534278');
-  const [isTracking, setIsTracking] = useState(false);
-  const [watchId, setWatchId] = useState(null);
-  const [readings, setReadings] = useState([]);
-  const [statistics, setStatistics] = useState(null);
+  const [currentLocation, setCurrentLocation] = useState<LocationReading | null>(null);
+  const [benchmarkLat, setBenchmarkLat] = useState<string>('37.936722');
+  const [benchmarkLon, setBenchmarkLon] = useState<string>('-122.534278');
+  const [isTracking, setIsTracking] = useState<boolean>(false);
+  const [watchId, setWatchId] = useState<number | null>(null);
+  const [readings, setReadings] = useState<LocationReading[]>([]);
+  const [statistics, setStatistics] = useState<Statistics | null>(null);
 
   useEffect(() => {
     // iOS will automatically prompt for location permission when needed
@@ -32,7 +50,7 @@ const App = () => {
   // Remove the permission request function since iOS handles it automatically
 
   // Calculate distance between two coordinates using Haversine formula
-  const calculateDistance = (lat1, lon1, lat2, lon2) => {
+  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
     const R = 6371000; // Earth's radius in meters
     const dLat = toRadians(lat2 - lat1);
     const dLon = toRadians(lon2 - lon1);
@@ -43,9 +61,9 @@ const App = () => {
     return R * c;
   };
 
-  const toRadians = (degrees) => degrees * (Math.PI / 180);
+  const toRadians = (degrees: number): number => degrees * (Math.PI / 180);
 
-  const calculateStatistics = (readingsArray) => {
+  const calculateStatistics = (readingsArray: LocationReading[]): Statistics | null => {
     if (readingsArray.length === 0) return null;
 
     const distances = readingsArray.map(r => r.distance);
@@ -291,124 +309,5 @@ const App = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-    padding: 20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginBottom: 20,
-    color: '#333',
-  },
-  section: {
-    backgroundColor: 'white',
-    padding: 15,
-    marginBottom: 15,
-    borderRadius: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#333',
-  },
-  coordinates: {
-    fontSize: 16,
-    fontFamily: 'monospace',
-    color: '#666',
-    textAlign: 'center',
-    marginTop: 10,
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  inputLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-    width: 90,
-    flexShrink: 0,
-  },
-  input: {
-    flex: 1,
-    minWidth: 0,
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 6,
-    padding: 10,
-    fontSize: 16,
-    fontFamily: 'monospace',
-    backgroundColor: '#f9f9f9',
-  },
-  safeArea: {
-    paddingTop: 50,
-  },
-  accuracy: {
-    fontSize: 16,
-    color: '#2196F3',
-    marginTop: 5,
-  },
-  distance: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FF9800',
-    marginTop: 5,
-  },
-  timestamp: {
-    fontSize: 14,
-    color: '#999',
-    marginTop: 5,
-  },
-  buttonContainer: {
-    marginBottom: 20,
-  },
-  button: {
-    backgroundColor: '#2196F3',
-    padding: 15,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  startButton: {
-    backgroundColor: '#4CAF50',
-  },
-  stopButton: {
-    backgroundColor: '#F44336',
-  },
-  clearButton: {
-    backgroundColor: '#FF9800',
-  },
-  buttonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  stat: {
-    fontSize: 16,
-    color: '#333',
-    marginBottom: 5,
-  },
-  reading: {
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-    paddingVertical: 5,
-  },
-  readingText: {
-    fontSize: 14,
-    fontFamily: 'monospace',
-    color: '#666',
-  },
-});
 
 export default App;
