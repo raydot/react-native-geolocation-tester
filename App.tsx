@@ -39,6 +39,9 @@ const App = () => {
   const [statistics, setStatistics] = useState<Statistics | null>(null);
 
   useEffect(() => {
+    // Request location permission on app start
+    requestLocationPermission();
+    
     // iOS will automatically prompt for location permission when needed
     return () => {
       if (watchId) {
@@ -47,7 +50,9 @@ const App = () => {
     };
   }, []);
 
-  // Remove the permission request function since iOS handles it automatically
+  const requestLocationPermission = () => {
+    Geolocation.requestAuthorization();
+  };
 
   // Calculate distance between two coordinates using Haversine formula
   const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
@@ -308,6 +313,5 @@ const App = () => {
     </ScrollView>
   );
 };
-
 
 export default App;

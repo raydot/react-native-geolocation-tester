@@ -1,4 +1,4 @@
-package com.gpsaccuracychecker
+package com.react-native-geolocation-tester
 
 import android.app.Application
 import com.facebook.react.PackageList
